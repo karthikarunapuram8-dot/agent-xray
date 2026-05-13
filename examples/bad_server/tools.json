@@ -1,0 +1,102 @@
+{
+  "tools": [
+    {
+      "name": "doStuff",
+      "description": "do stuff",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string"
+          },
+          "options": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "name": "query_sap",
+      "description": "Query SAP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "BUKRS": { "type": "string" },
+          "KUNNR": { "type": "string" },
+          "MATNR": { "type": "string" },
+          "BUDAT_FROM": { "type": "string" },
+          "BUDAT_TO": { "type": "string" },
+          "WAERS": { "type": "string" },
+          "include_archived": { "type": "boolean" },
+          "format": { "type": "string" },
+          "mode": { "type": "string" },
+          "fields": { "type": "array", "items": { "type": "string" } },
+          "filters": { "type": "array", "items": { "type": "object" } }
+        }
+      }
+    },
+    {
+      "name": "list_customers",
+      "description": "Lists all customers in the system. Returns every record including inactive accounts, prospects, and deleted entries. The response includes 47 fields per record covering address, tax information, credit limits, payment terms, sales territories, account hierarchies, and historical changes. Useful for understanding the customer base in detail when building reports or running analytics workloads that need the full dataset. Note that this can return tens of thousands of records depending on the tenant size and is not paginated, so use with caution on large datasets. The fields returned are determined server-side and cannot currently be filtered. Future versions may add filtering and pagination support.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tenant": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "delete_record",
+      "description": "Removes a record by ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" }
+        },
+        "required": ["id", "type"]
+      }
+    },
+    {
+      "name": "search_invoices",
+      "description": "Search invoices",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": { "type": "string" },
+          "status": { "type": "string" },
+          "from_date": { "type": "string" },
+          "to_date": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "approve_credit_memo",
+      "description": "Approves a credit memo for posting. Once approved, the memo is queued for ERP posting on the next batch cycle. Approval is irreversible without manual intervention from the finance team.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "memo_id": {
+            "type": "string",
+            "description": "Identifier of the credit memo to approve.",
+            "maxLength": 36
+          },
+          "approver_notes": {
+            "type": "string",
+            "description": "Optional notes to attach to the approval audit trail.",
+            "maxLength": 500
+          }
+        },
+        "required": ["memo_id"]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true
+      }
+    }
+  ]
+}
