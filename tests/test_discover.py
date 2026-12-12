@@ -11,8 +11,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from agent_xray.analyze import analyze_catalog
-from agent_xray.discover import load_from_file, load_from_stdio
+from agent_xray_mcp.analyze import analyze_catalog
+from agent_xray_mcp.discover import load_from_file, load_from_stdio
 
 
 def test_load_from_file_basic():
@@ -80,10 +80,10 @@ def test_load_from_stdio_uses_shell_false_and_splits_string():
     fake_proc.stderr = MagicMock()
     fake_proc.wait.return_value = 0
 
-    with patch("agent_xray.discover.subprocess.Popen", return_value=fake_proc) as popen:
+    with patch("agent_xray_mcp.discover.subprocess.Popen", return_value=fake_proc) as popen:
         # On a non-Windows platform select.select is used; patch it to always be ready.
         with (
-            patch("agent_xray.discover.select")
+            patch("agent_xray_mcp.discover.select")
             if False
             else patch("select.select", return_value=([fake_proc.stdout], [], []))
         ):
@@ -106,7 +106,7 @@ def test_load_from_stdio_accepts_argv_list():
     fake_proc.stdout.readline.side_effect = [init_reply, tools_reply]
     fake_proc.stderr = MagicMock()
 
-    with patch("agent_xray.discover.subprocess.Popen", return_value=fake_proc) as popen:
+    with patch("agent_xray_mcp.discover.subprocess.Popen", return_value=fake_proc) as popen:
         with patch("select.select", return_value=([fake_proc.stdout], [], [])):
             catalog = load_from_stdio(["python", "server.py"])
     args, kwargs = popen.call_args
@@ -132,7 +132,7 @@ def test_load_from_stdio_raises_on_server_error():
     fake_proc.stdout.readline.side_effect = [err_reply]
     fake_proc.stderr = MagicMock()
 
-    with patch("agent_xray.discover.subprocess.Popen", return_value=fake_proc):
+    with patch("agent_xray_mcp.discover.subprocess.Popen", return_value=fake_proc):
         with patch("select.select", return_value=([fake_proc.stdout], [], [])):
             with pytest.raises(RuntimeError, match="MCP error"):
                 load_from_stdio("python server.py")
@@ -147,7 +147,7 @@ def test_load_from_stdio_handles_closed_stdout():
     fake_proc.stderr = MagicMock()
     fake_proc.stderr.read.return_value = "kaboom"
 
-    with patch("agent_xray.discover.subprocess.Popen", return_value=fake_proc):
+    with patch("agent_xray_mcp.discover.subprocess.Popen", return_value=fake_proc):
         with patch("select.select", return_value=([fake_proc.stdout], [], [])):
             with pytest.raises(RuntimeError, match="closed stdout"):
                 load_from_stdio("python server.py")
@@ -165,7 +165,7 @@ def test_load_from_stdio_terminate_path_on_finally():
     fake_proc.stderr = MagicMock()
     fake_proc.wait.side_effect = subprocess.TimeoutExpired("cmd", 2)
 
-    with patch("agent_xray.discover.subprocess.Popen", return_value=fake_proc):
+    with patch("agent_xray_mcp.discover.subprocess.Popen", return_value=fake_proc):
         with patch("select.select", return_value=([fake_proc.stdout], [], [])):
             load_from_stdio("python server.py")
     fake_proc.terminate.assert_called_once()

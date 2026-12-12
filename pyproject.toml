@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agent-xray"
+name = "agent-xray-mcp"
 version = "0.1.0"
 description = "Static analysis for MCP servers. Grade your agent's tools before the agent has to."
 readme = "README.md"
@@ -33,7 +33,7 @@ mcp = ["mcp>=1.0.0"]
 dev = ["pytest>=8.0.0", "ruff>=0.5.0"]
 
 [project.scripts]
-agent-xray = "agent_xray.cli:app"
+agent-xray-mcp = "agent_xray_mcp.cli:app"
 
 [project.urls]
 Homepage = "https://github.com/karthikarunapuram8-dot/agent-xray"
@@ -41,7 +41,7 @@ Repository = "https://github.com/karthikarunapuram8-dot/agent-xray"
 Issues = "https://github.com/karthikarunapuram8-dot/agent-xray/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/agent_xray"]
+packages = ["src/agent_xray_mcp"]
 
 [tool.ruff]
 line-length = 100

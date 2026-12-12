@@ -5,34 +5,34 @@
 <p align="center">
   <a href="https://github.com/karthikarunapuram8-dot/agent-xray/actions"><img src="https://img.shields.io/github/actions/workflow/status/karthikarunapuram8-dot/agent-xray/ci.yml" alt="CI"/></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License"/></a>
+  <a href="https://github.com/karthikarunapuram8-dot/agent-xray/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License"/></a>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/bad-server.svg" alt="agent-xray output on a bad MCP server" width="780"/>
+  <img src="https://raw.githubusercontent.com/karthikarunapuram8-dot/agent-xray/main/docs/screenshots/bad-server.svg" alt="agent-xray output on a bad MCP server" width="780"/>
 </p>
 
 Most MCP servers ship tools that agents cannot use well: cryptic parameters, unbounded lists, no annotations on destructive calls. agent-xray catches the problems statically, before the agent ever runs.
 
 ## Install
 
-With Python 3.10 or newer and Git installed, run this in a fresh virtual environment:
+Install the `agent-xray-mcp` package with Python 3.10 or newer.
 
 ```bash
-python -m pip install "agent-xray @ git+https://github.com/karthikarunapuram8-dot/agent-xray.git@fea4ea75be87528d612a2d8a7571115b65ef3c6e"
+python -m pip install agent-xray-mcp
 ```
 
-This installs the linter from this repository. The `agent-xray` name on PyPI belongs to a separate project.
+For an install directly from this repository, run `python -m pip install "agent-xray-mcp @ git+https://github.com/karthikarunapuram8-dot/agent-xray.git"`.
 
 ## Use
 
 ```bash
-agent-xray lint tools.json                  # grade card in your terminal
-agent-xray lint tools.json --json           # machine readable for CI
-agent-xray lint tools.json --fail-under 80  # non-zero exit below threshold
+agent-xray-mcp lint tools.json                  # grade card in your terminal
+agent-xray-mcp lint tools.json --json           # machine readable for CI
+agent-xray-mcp lint tools.json --fail-under 80  # non-zero exit below threshold
 ```
 
-You can also lint a live MCP server: `agent-xray lint --stdio "python my_server.py"`.
+You can also lint a live MCP server with `agent-xray-mcp lint --stdio "python my_server.py"`.
 
 ## Why
 
@@ -50,7 +50,7 @@ Each finding ships with a one-line fix.
 ## Before vs After
 
 <p align="center">
-  <img src="docs/screenshots/before-after.svg" alt="bad_server vs good_server score" width="780"/>
+  <img src="https://raw.githubusercontent.com/karthikarunapuram8-dot/agent-xray/main/docs/screenshots/before-after.svg" alt="bad_server vs good_server score" width="780"/>
 </p>
 
 The same SAP-shaped surface, redesigned: split tools per intent, snake_case with service prefix, every parameter described, bounded strings, paginated search, destructive operations annotated. See `examples/good_server/tools.json`.
@@ -80,7 +80,7 @@ Severity points are subtracted from a starting score of 100 per tool. Overall gr
 | `naming/generic_verb` | major | Tool name uses a generic verb that signals an overloaded tool |
 | `naming/duplicate_within_catalog` | critical | Tool names must be unique within a server catalog |
 
-Severities deduct 30 (critical), 10 (major), and 3 (minor) points. Run `agent-xray rules` to print the live list.
+Severities deduct 30 (critical), 10 (major), and 3 (minor) points. Run `agent-xray-mcp rules` to print the live list.
 
 ## CI
 
@@ -95,10 +95,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: >-
-          python -m pip install
-          "agent-xray @ git+https://github.com/karthikarunapuram8-dot/agent-xray.git@fea4ea75be87528d612a2d8a7571115b65ef3c6e"
-      - run: agent-xray lint tools.json --fail-under 80
+      - run: python -m pip install agent-xray-mcp==0.1.0
+      - run: agent-xray-mcp lint tools.json --fail-under 80
 ```
 
 `--fail-under` returns exit code 1 when the overall score drops below the threshold. Use it to block PRs that regress the catalog.
@@ -131,7 +129,7 @@ jobs:
 - [x] Static linter with 18 rules
 - [x] Live discovery over MCP stdio
 - [x] JSON output and `--fail-under` for CI
-- [ ] `agent-xray diff` to fail on regressions between commits
+- [ ] `agent-xray-mcp diff` to fail on regressions between commits
 - [ ] PR annotations action
 - [ ] Anthropic Agent SDK adapter
 - [ ] OpenAI Agents SDK adapter
@@ -142,7 +140,7 @@ jobs:
 
 ## Contributing
 
-Issues and PRs welcome. See `CONTRIBUTING.md` for the loop: clone, `pip install -e ".[dev]"`, `pytest -q`, open a PR.
+Issues and PRs welcome. Clone the repository, install the dev dependencies with `python -m pip install -e ".[dev]"`, and run `python -m pytest -q` before opening a PR.
 
 ## License
 

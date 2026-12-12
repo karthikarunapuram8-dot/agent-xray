@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from agent_xray.cli import app
+from agent_xray_mcp.cli import app
 
 runner = CliRunner()
 

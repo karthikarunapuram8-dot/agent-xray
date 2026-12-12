@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from collections import Counter
 
-from agent_xray.models import Issue, Report, Tool, ToolCatalog, ToolReport
-from agent_xray.rules import all_rules
+from agent_xray_mcp.models import Issue, Report, Tool, ToolCatalog, ToolReport
+from agent_xray_mcp.rules import all_rules
 
 
 def grade_from_score(score: int) -> str:

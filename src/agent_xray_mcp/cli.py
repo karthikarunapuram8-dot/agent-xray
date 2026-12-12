@@ -13,13 +13,13 @@ from typing import Optional
 import typer
 from rich.console import Console
 
-from agent_xray.analyze import analyze_catalog
-from agent_xray.discover import load_from_file, load_from_stdio
-from agent_xray.report import render_json, render_terminal
-from agent_xray.rules import all_rules
+from agent_xray_mcp.analyze import analyze_catalog
+from agent_xray_mcp.discover import load_from_file, load_from_stdio
+from agent_xray_mcp.report import render_json, render_terminal
+from agent_xray_mcp.rules import all_rules
 
 app = typer.Typer(
-    name="agent-xray",
+    name="agent-xray-mcp",
     help="Static analysis for MCP servers. Grade your agent's tools.",
     no_args_is_help=True,
     add_completion=False,

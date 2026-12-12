@@ -7,14 +7,14 @@ import json
 
 from rich.console import Console
 
-from agent_xray.analyze import analyze_catalog
-from agent_xray.models import (
+from agent_xray_mcp.analyze import analyze_catalog
+from agent_xray_mcp.models import (
     Issue,
     Report,
     Severity,
     ToolReport,
 )
-from agent_xray.report import render_json, render_terminal
+from agent_xray_mcp.report import render_json, render_terminal
 
 
 def _synthetic_report() -> Report:
@@ -112,7 +112,7 @@ def test_render_terminal_no_issues_skips_detail_panels():
 
 def test_render_pipeline_against_real_bad_server():
     """End-to-end: load and render the bad_server catalog."""
-    from agent_xray.discover import load_from_file
+    from agent_xray_mcp.discover import load_from_file
 
     catalog = load_from_file("examples/bad_server/tools.json")
     report = analyze_catalog(catalog)

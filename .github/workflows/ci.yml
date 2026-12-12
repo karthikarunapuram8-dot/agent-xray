@@ -22,10 +22,10 @@ jobs:
       - name: Test
         run: pytest -q
       - name: Lint examples (good server should pass)
-        run: agent-xray lint examples/good_server/tools.json --fail-under 90
+        run: agent-xray-mcp lint examples/good_server/tools.json --fail-under 90
       - name: Lint examples (bad server should fail)
         run: |
-          if agent-xray lint examples/bad_server/tools.json --fail-under 90 --json > /dev/null; then
+          if agent-xray-mcp lint examples/bad_server/tools.json --fail-under 90 --json > /dev/null; then
             echo "Expected bad server to fail --fail-under 90 but it passed"
             exit 1
           fi

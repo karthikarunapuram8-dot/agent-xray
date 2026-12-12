@@ -13,7 +13,7 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
-from agent_xray.models import Report, Severity, ToolReport
+from agent_xray_mcp.models import Report, Severity, ToolReport
 
 _GRADE_COLOR = {
     "A": "bright_green",
