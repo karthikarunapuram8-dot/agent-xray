@@ -3,7 +3,6 @@
 > Grade your agent's tools before the agent has to.
 
 <p align="center">
-  <a href="https://pypi.org/project/agent-xray/"><img src="https://img.shields.io/pypi/v/agent-xray" alt="PyPI"/></a>
   <a href="https://github.com/karthikarunapuram8-dot/agent-xray/actions"><img src="https://img.shields.io/github/actions/workflow/status/karthikarunapuram8-dot/agent-xray/ci.yml" alt="CI"/></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License"/></a>
@@ -17,9 +16,13 @@ Most MCP servers ship tools that agents cannot use well: cryptic parameters, unb
 
 ## Install
 
+With Python 3.10 or newer and Git installed, run this in a fresh virtual environment:
+
 ```bash
-pip install agent-xray
+python -m pip install "agent-xray @ git+https://github.com/karthikarunapuram8-dot/agent-xray.git@fea4ea75be87528d612a2d8a7571115b65ef3c6e"
 ```
+
+This installs the linter from this repository. The `agent-xray` name on PyPI belongs to a separate project.
 
 ## Use
 
@@ -89,7 +92,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install agent-xray
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: >-
+          python -m pip install
+          "agent-xray @ git+https://github.com/karthikarunapuram8-dot/agent-xray.git@fea4ea75be87528d612a2d8a7571115b65ef3c6e"
       - run: agent-xray lint tools.json --fail-under 80
 ```
 
