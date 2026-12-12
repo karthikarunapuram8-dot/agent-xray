@@ -11,8 +11,8 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import Any
 
-from agent_xray.models import Issue, Severity, Tool
-from agent_xray.rules.base import Rule, register
+from agent_xray_mcp.models import Issue, Severity, Tool
+from agent_xray_mcp.rules.base import Rule, register
 
 # Heuristics: parameter names that strongly suggest enum-style values.
 _ENUM_HINT_NAMES = {

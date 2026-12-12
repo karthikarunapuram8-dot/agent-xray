@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 
-from agent_xray.models import Issue, Severity, Tool
-from agent_xray.rules.base import Rule, register
+from agent_xray_mcp.models import Issue, Severity, Tool
+from agent_xray_mcp.rules.base import Rule, register
 
 _LIST_VERBS = {"list", "search", "find", "query"}
 _DESTRUCTIVE_VERBS = {"delete", "remove", "drop", "purge", "destroy", "cancel"}

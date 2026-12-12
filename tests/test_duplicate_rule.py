@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from agent_xray.analyze import analyze_catalog
-from agent_xray.models import Tool, ToolCatalog
+from agent_xray_mcp.analyze import analyze_catalog
+from agent_xray_mcp.models import Tool, ToolCatalog
 
 
 def _collect_rule_ids(report) -> dict[str, list[str]]:
@@ -97,7 +97,7 @@ def test_duplicate_rule_severity_is_critical_and_30_points():
 
 
 def test_good_server_has_no_duplicate_warnings():
-    from agent_xray.discover import load_from_file
+    from agent_xray_mcp.discover import load_from_file
 
     catalog = load_from_file("examples/good_server/tools.json")
     report = analyze_catalog(catalog)

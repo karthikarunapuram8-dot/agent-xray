@@ -13,10 +13,10 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
-from agent_xray.analyze import analyze_catalog
-from agent_xray.discover import load_from_file
-from agent_xray.models import Severity
-from agent_xray.report import (
+from agent_xray_mcp.analyze import analyze_catalog
+from agent_xray_mcp.discover import load_from_file
+from agent_xray_mcp.models import Severity
+from agent_xray_mcp.report import (
     _SEVERITY_COLOR,
     _grade_text,
     _render_tool_issues,
@@ -145,13 +145,13 @@ def main() -> None:
     capture(
         ROOT / "examples" / "bad_server" / "tools.json",
         OUT / "bad-server.svg",
-        "agent-xray lint examples/bad_server/tools.json",
+        "agent-xray-mcp lint examples/bad_server/tools.json",
         compact=True,
     )
     capture(
         ROOT / "examples" / "good_server" / "tools.json",
         OUT / "good-server.svg",
-        "agent-xray lint examples/good_server/tools.json",
+        "agent-xray-mcp lint examples/good_server/tools.json",
     )
     capture_compare(
         ROOT / "examples" / "bad_server" / "tools.json",

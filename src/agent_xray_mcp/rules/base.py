@@ -5,7 +5,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 
-from agent_xray.models import Issue, Severity, Tool, ToolCatalog
+from agent_xray_mcp.models import Issue, Severity, Tool, ToolCatalog
 
 
 class Rule(ABC):

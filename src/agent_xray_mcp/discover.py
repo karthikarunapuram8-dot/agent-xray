@@ -18,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from agent_xray.models import ToolCatalog
+from agent_xray_mcp.models import ToolCatalog
 
 
 def load_from_file(path: str | Path) -> ToolCatalog:
@@ -67,7 +67,7 @@ def load_from_stdio(command: str | list[str], timeout: float = 10.0) -> ToolCata
                 "params": {
                     "protocolVersion": "2024-11-05",
                     "capabilities": {},
-                    "clientInfo": {"name": "agent-xray", "version": "0.1.0"},
+                    "clientInfo": {"name": "agent-xray-mcp", "version": "0.1.0"},
                 },
             },
         )

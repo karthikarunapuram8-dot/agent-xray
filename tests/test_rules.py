@@ -4,8 +4,8 @@ the rule set honest as it evolves.
 
 from __future__ import annotations
 
-from agent_xray.analyze import analyze_catalog, analyze_tool, grade_from_score
-from agent_xray.models import Tool, ToolAnnotations, ToolCatalog
+from agent_xray_mcp.analyze import analyze_catalog, analyze_tool, grade_from_score
+from agent_xray_mcp.models import Tool, ToolAnnotations, ToolCatalog
 
 
 def _well_designed_tool() -> Tool:

@@ -11,8 +11,8 @@ import re
 from collections import Counter
 from collections.abc import Iterator
 
-from agent_xray.models import Issue, Severity, Tool, ToolCatalog
-from agent_xray.rules.base import Rule, register
+from agent_xray_mcp.models import Issue, Severity, Tool, ToolCatalog
+from agent_xray_mcp.rules.base import Rule, register
 
 # Action verbs the MCP guide explicitly calls out as good starters.
 _ACTION_VERBS = {
